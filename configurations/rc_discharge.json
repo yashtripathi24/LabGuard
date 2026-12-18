@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "rc_discharge",
+  "title": "RC Circuit Discharge",
+  "aim": "Estimate the RC time constant from a capacitor discharge curve.",
+  "theory": "For ideal discharge, V(t) = V0 exp(-t/tau), so ln(V) = ln(V0) - t/tau.",
+  "assumptions": [
+    "The capacitor discharge is adequately described by an ideal single time constant.",
+    "All voltage observations are positive and time is measured in seconds."
+  ],
+  "inputs": [
+    {
+      "identifier": "time",
+      "column": "Time (s)",
+      "unit": "s",
+      "validation": ["finite", "nonnegative"]
+    },
+    {
+      "identifier": "voltage",
+      "column": "Voltage (V)",
+      "unit": "V",
+      "validation": ["finite", "positive"]
+    }
+  ],
+  "constants": {},
+  "derived_columns": [
+    {
+      "name": "ln_voltage",
+      "expression": "log(col(\"voltage\"))",
+      "unit": "ln(V)"
+    }
+  ],
+  "regression": {
+    "id": "primary",
+    "x": "time",
+    "y": "ln_voltage",
+    "x_unit": "s",
+    "y_unit": "ln(V)",
+    "x_label": "Time",
+    "y_label": "ln(Voltage)",
+    "slope_sign": "negative"
+  },
+  "final_results": [
+    {
+      "name": "Time constant",
+      "expression": "-1 / fit(\"primary\", \"slope\")",
+      "unit": "s",
+      "description": "The RC discharge time constant tau."
+    }
+  ],
+  "graphs": [
+    {
+      "id": "log_discharge",
+      "x": "time",
+      "y": "ln_voltage",
+      "x_label": "Time",
+      "y_label": "ln(Voltage)",
+      "x_unit": "s",
+      "y_unit": "ln(V)",
+      "regression_id": "primary"
+    }
+  ],
+  "report_sections": [
+    {
+      "id": "linearization",
+      "title": "Log-linearized discharge",
+      "description": "The logarithm of positive voltage is regressed against time."
+    }
+  ],
+  "calculation_descriptions": [
+    "Voltage must be positive so that ln(V) is defined.",
+    "The configured regression slope must be negative; otherwise tau is unavailable."
+  ]
+}

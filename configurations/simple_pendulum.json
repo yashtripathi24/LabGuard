@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "simple_pendulum_configured",
+  "title": "Simple Pendulum",
+  "aim": "Estimate gravitational acceleration from pendulum length and period.",
+  "theory": "For small angular amplitudes, T^2 = (4*pi^2/g)L + c.",
+  "assumptions": [
+    "The oscillations are small-angle motion.",
+    "The pendulum is simple and air resistance is negligible."
+  ],
+  "inputs": [
+    {
+      "identifier": "length",
+      "column": "Length (cm)",
+      "unit": "m",
+      "conversion_factor": 0.01,
+      "validation": ["finite", "positive"]
+    },
+    {
+      "identifier": "time",
+      "column": "Time (s)",
+      "unit": "s",
+      "validation": ["finite", "positive"]
+    },
+    {
+      "identifier": "oscillations",
+      "column": "Oscillations",
+      "unit": "count",
+      "validation": ["finite", "positive", "integer"]
+    }
+  ],
+  "constants": {},
+  "derived_columns": [
+    {
+      "name": "period",
+      "expression": "col(\"time\") / col(\"oscillations\")",
+      "unit": "s"
+    },
+    {
+      "name": "period_squared",
+      "expression": "col(\"period\") ** 2",
+      "unit": "s^2"
+    }
+  ],
+  "regression": {
+    "id": "primary",
+    "x": "length",
+    "y": "period_squared",
+    "x_unit": "m",
+    "y_unit": "s^2",
+    "x_label": "Length",
+    "y_label": "Squared period",
+    "slope_sign": "positive"
+  },
+  "final_results": [
+    {
+      "name": "Gravitational acceleration",
+      "expression": "4 * pi**2 / fit(\"primary\", \"slope\")",
+      "unit": "m/s^2",
+      "description": "Calculated from the fitted T^2-versus-length slope."
+    }
+  ],
+  "graphs": [
+    {
+      "id": "period_length",
+      "x": "length",
+      "y": "period_squared",
+      "x_label": "Length",
+      "y_label": "Squared period",
+      "x_unit": "m",
+      "y_unit": "s^2",
+      "regression_id": "primary"
+    }
+  ],
+  "report_sections": [
+    {
+      "id": "assumption",
+      "title": "Small-angle assumption",
+      "description": "The linear relationship is based on the small-angle simple-pendulum model."
+    }
+  ],
+  "calculation_descriptions": [
+    "Period is calculated as elapsed time divided by complete oscillations.",
+    "Instrument uncertainty for g is unavailable unless raw time uncertainty is propagated through both derived columns."
+  ]
+}

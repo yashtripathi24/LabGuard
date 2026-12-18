@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "ohms_law_configured",
+  "title": "Ohm's Law",
+  "aim": "Estimate resistance from voltage and current observations.",
+  "theory": "An ohmic component follows V = RI + c over the measured range.",
+  "assumptions": [
+    "The voltage-current relationship is adequately linear.",
+    "The supplied conversion factors are correct."
+  ],
+  "inputs": [
+    {
+      "identifier": "current",
+      "column": "Current (mA)",
+      "unit": "A",
+      "conversion_factor": 0.001,
+      "validation": ["finite"]
+    },
+    {
+      "identifier": "voltage",
+      "column": "Voltage (mV)",
+      "unit": "V",
+      "conversion_factor": 0.001,
+      "validation": ["finite"]
+    }
+  ],
+  "constants": {},
+  "derived_columns": [],
+  "regression": {
+    "id": "primary",
+    "x": "current",
+    "y": "voltage",
+    "x_unit": "A",
+    "y_unit": "V",
+    "x_label": "Current",
+    "y_label": "Voltage",
+    "slope_sign": "positive"
+  },
+  "final_results": [
+    {
+      "name": "Resistance",
+      "expression": "fit(\"primary\", \"slope\")",
+      "unit": "ohm",
+      "description": "Voltage change per ampere."
+    },
+    {
+      "name": "Fitted intercept",
+      "expression": "fit(\"primary\", \"intercept\")",
+      "unit": "V",
+      "description": "Voltage offset at zero current."
+    }
+  ],
+  "graphs": [
+    {
+      "id": "voltage_current",
+      "x": "current",
+      "y": "voltage",
+      "x_label": "Current",
+      "y_label": "Voltage",
+      "x_unit": "A",
+      "y_unit": "V",
+      "regression_id": "primary"
+    }
+  ],
+  "report_sections": [
+    {
+      "id": "method",
+      "title": "Calculation method",
+      "description": "Convert to SI units, fit V against I, and report the slope as resistance."
+    }
+  ],
+  "calculation_descriptions": [
+    "Resistance is the fitted voltage slope with respect to current.",
+    "A nonzero intercept is reported as a model offset and is not automatically an instrument fault."
+  ]
+}
