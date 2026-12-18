@@ -1,4 +1,5 @@
 # LabGuard
+<<<<<<< HEAD
 
 LabGuard is a deterministic Streamlit application for auditing engineering laboratory observations. It accepts CSV/XLS/XLSX data or manual observations, reports validation problems, fits an ordinary least-squares line, calculates regression-derived uncertainty, and exports HTML and A4 PDF reports.
 
@@ -59,3 +60,6 @@ labguard/
 ```
 
 Nonlinear regression, automatic uncertainty propagation through derived quantities, and additional experiment templates are outside the current scope.
+=======
+A Python-based engineering laboratory data auditor that automates experimental calculations, regression analysis, data visualization, and report generation with transparent mathematical explanations.
+>>>>>>> c2b3421a8051e2555a3f5250532254902a37f537
